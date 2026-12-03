@@ -118,6 +118,15 @@ const api = createApi({
       invalidatesTags: ["Chat"],
     }),
 
+      renameGroup: builder.mutation({
+      query: ({ chatId, name }) => ({
+        url: `chat/${chatId}`,
+        method: "PUT",
+        body: { name },
+      }),
+      invalidatesTags: ["Chat"],
+    }),
+
     deleteChat: builder.mutation({
       query: (chatId) => ({
         url: `chat/${chatId}`,
@@ -170,6 +179,7 @@ export const {
   useMyProfileQuery,
   useLogoutQuery,
   useSearchUserQuery,
+   useLazySearchUserQuery,
   useSendFriendRequestMutation,
   useAcceptFriendRequestMutation,
   useGetNotificationsQuery,
@@ -182,6 +192,7 @@ export const {
   useNewGroupMutation,
   useAddGroupMembersMutation,
   useRemoveGroupMemberMutation,
+  useRenameGroupMutation, 
   useDeleteChatMutation,
   useLeaveGroupMutation,
   useAvailableFriendsQuery,
