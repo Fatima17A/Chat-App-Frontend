@@ -31,7 +31,10 @@ const Chat = () => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
 
-  const user = JSON.parse(localStorage.getItem("user")) || null; // Load from localStorage
+  //const user = JSON.parse(localStorage.getItem("user")) || null; 
+
+  const { user } = useSelector((state) => state.auth);
+  
   const containerRef = useRef(null);
   const bottomRef = useRef(null);
 
