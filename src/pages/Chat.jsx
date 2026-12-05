@@ -18,7 +18,7 @@ import {
 import { useChatDetailsQuery, useGetMessagesQuery } from "../redux/api/api";
 import { useErrors, useSocketEvents } from "../hooks/hook";
 import { useInfiniteScrollTop } from "6pp";
-import { useDispatch } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import { setIsFileMenu } from "../redux/reducers/misc";
 import { removeNewMessagesAlert } from "../redux/reducers/chat";
 import { TypingLoader } from "../components/layout/Loaders";
@@ -34,7 +34,7 @@ const Chat = () => {
   //const user = JSON.parse(localStorage.getItem("user")) || null; 
 
   const { user } = useSelector((state) => state.auth);
-  
+
   const containerRef = useRef(null);
   const bottomRef = useRef(null);
 
@@ -47,7 +47,8 @@ const Chat = () => {
   const typingTimeout = useRef(null);
 
   // Fetch chat details & messages
-  const chatDetails = useChatDetailsQuery({ chatId, skip: !chatId });
+const chatDetails = useChatDetailsQuery({ chatId }, { skip: !chatId });
+
   const oldMessagesChunk = useGetMessagesQuery({ chatId, page });
 
   const { data: oldMessages, setData: setOldMessages } = useInfiniteScrollTop(
